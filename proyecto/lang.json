@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="title">Bienvenido a Nuestra Empresa</title>
+  <script src="translations.js" defer></script>
+  <style>
+    .lang-switch {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Selector de idioma en la parte superior -->
+  <div class="lang-switch">
+    <select id="languageSelector">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <!-- Contenido traducible -->
+  <nav>
+    <ul>
+      <li><a href="index.html" data-i18n="home">Inicio</a></li>
+      <li><a href="services.html" data-i18n="services">Servicios</a></li>
+      <li><a href="contact.html" data-i18n="contact">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <h1 data-i18n="welcome_message">Ofrecemos las mejores soluciones para tu negocio.</h1>
+  <h2 data-i18n="our_services">Nuestros Servicios</h2>
+  <button data-i18n="contact_us">Contáctanos</button>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Productos | Silvatech</title>
+  <style>
+    :root {
+      --color-principal: #1b4332;
+      --color-secundario: #4caf50;
+      --color-fondo: #f9f9f9;
+      --color-texto: #222;
+      --color-gris: #666;
+      --borde-radio: 10px;
+      --transicion: 0.3s ease-in-out;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: var(--color-principal);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    .filter-tabs button {
+      padding: 10px 25px;
+      border: 2px solid var(--color-principal);
+      background-color: transparent;
+      color: var(--color-principal);
+      cursor: pointer;
+      border-radius: var(--borde-radio);
+      font-size: 16px;
+      font-weight: 500;
+      transition: background-color var(--transicion), color var(--transicion);
+    }
+
+    .filter-tabs button:hover,
+    .filter-tabs button.active {
+      background-color: var(--color-principal);
+      color: #fff;
+    }
+
+    .product-section p {
+      text-align: center;
+      font-size: 18px;
+      color: var(--color-gris);
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background-color: #fff;
+      border-radius: var(--borde-radio);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: transform var(--transicion), box-shadow var(--transicion);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .product-info .name {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--color-principal);
+      margin-bottom: 6px;
+    }
+
+    .product-info .category {
+      font-size: 13px;
+      color: var(--color-secundario);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    footer {
+      background-color: var(--color-principal);
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 15px;
+      margin-top: 60px;
+    }
+
+    .btn-volver {
+      display: inline-block;
+      background-color: var(--color-principal);
+      color: #fff;
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all var(--transicion);
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+    }
+
+    .btn-volver:hover {
+      background-color: #0f2d20;
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      .product-info .name {
+        font-size: 18px;
+      }
+
+      .product-info .category {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Productos Silvatech</h1>
+
+    <div class="filter-tabs">
+      <button class="active" data-filter="all">Todos</button>
+      <button data-filter="botanicals">Botanicals</button>
+      <button data-filter="fertilizantes">Fertilizantes</button>
+      <button data-filter="otros">Otros</button>
+    </div>
+
+    <div class="product-section">
+      <p>
+        Nuestros productos están diseñados bajo estándares sostenibles, libres de residuos y formulados con extractos botánicos. Ideales para la protección vegetal frente a plagas, enfermedades y factores ambientales adversos.
+      </p>
+    </div>
+<a href="index.html" class="btn-volver">← Volver al inicio</a>
+
+    <div class="product-grid" id="productGrid">
+      <div class="product-card" data-category="botanicals">
+        <img src="ruta-imagen-zytron.jpg" alt="Zytron" />
+        <div class="product-info">
+          <div class="name">Zytron</div>
+          <div class="category">Botanicals</div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="bombas de agua">
+        <img src="ruta-imagen-nemagold.jpg" alt="Nemagold" />
+        <div class="product-info">
+          <div class="name">Nemagold</div>
+          <div class="category">Bombas de agua</div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="fertilizantes">
+        <img src="ruta-imagen-ferti1.jpg" alt="Fertilizante A" />
+        <div class="product-info">
+          <div class="name">Fertilizante A</div>
+          <div class="category">Fertilizantes</div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="otros">
+        <img src="ruta-imagen-otro1.jpg" alt="Producto Especial" />
+        <div class="product-info">
+          <div class="name">Producto Especial</div>
+          <div class="category">Otros</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 SILVATECH — Todos los derechos reservados
+  </footer>
+
+  <a href="index.html" class="btn-volver">← Volver al inicio</a>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-tabs button');
+    const cards = document.querySelectorAll('.product-card');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          card.style.display = (filter === 'all' || filter === category) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+  <a href="index.html" class="btn-volver">← Volver al inicio</a>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="title">Bienvenido a Nuestra Empresa</title>
+  <script src="translations.js" defer></script>
+  <style>
+    .lang-switch {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+
+
+  
+  
